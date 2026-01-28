@@ -9,7 +9,7 @@ warnings.filterwarnings('ignore')
 os.environ['no_proxy'] = '*'
 
 # --- 配置 ---
-BACKTEST_DAYS = 180 
+BACKTEST_DAYS = 30 
 PORTFOLIO_INIT = ["002050", "603236", "603068", "601698"]
 CANDIDATES_INIT = ["688981", "688041", "600879"]
 ALL_CODES = list(set(PORTFOLIO_INIT + CANDIDATES_INIT))

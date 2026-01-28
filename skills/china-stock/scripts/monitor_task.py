@@ -181,8 +181,8 @@ def monitor_task():
             if code in portfolio:
                 portfolio_scores[code] = stock_info
                 
-                # 动态止损阈值 (基于回测 V3 优化: -6.0%)
-                stop_threshold = -6.0 
+                # 动态止损阈值 (基于回测 V4 极严优化: -7.0%)
+                stop_threshold = -7.0 
                 
                 # 💀 [特殊风控] 黑色星期五规则
                 # 回测显示：周五上午如果跌破 3%，全天大概率暴跌且无法回本
@@ -194,9 +194,9 @@ def monitor_task():
                     alerts.append(f"🛑 [止损警报] {name} 跌幅达 {change}%，触及风控线({stop_threshold}%)！")
                 
                 # ⚠️ [止盈风控] 高位预警
-                # V3优化: 提高阈值到 85，防止在牛市主升浪卖飞
-                if rsi > 85:
-                    alerts.append(f"⚠️ [高位预警] {name} RSI({stock_info['rsi']}) > 85，进入极度超买区，注意获利了结。")
+                # V4优化: 提高阈值到 88 (适应高波动疯狗行情)
+                if rsi > 88:
+                    alerts.append(f"⚠️ [高位预警] {name} RSI({stock_info['rsi']}) > 88，进入极度超买区，注意获利了结。")
                     
             elif code in CANDIDATES:
                 candidates_scores.append(stock_info)
@@ -209,9 +209,9 @@ def monitor_task():
             for p_code, p_info in portfolio_scores.items():
                 diff = best_candidate['score'] - p_info['score']
                 
-                # V3优化: 换股阈值提高到 30 分
+                # V4优化: 换股阈值提高到 35 分
                 # 避免因为微小的分数差异频繁操作，增加交易成本
-                if diff >= 30:
+                if diff >= 35:
                     alerts.append(
                         f"🔄 [换股建议] 卖出 {p_info['name']}({p_info['score']}分) -> 买入 {best_candidate['name']}({best_candidate['score']}分)\n"
                         f"   (理由: 分差{diff}, 候选股RSI:{best_candidate['rsi']})"
